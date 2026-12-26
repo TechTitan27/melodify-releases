@@ -1,0 +1,25 @@
+{
+  "appName": "Melodify",
+  "packageId": "doy.melodify.com",
+  "latestVersionCode": 15,
+  "latestVersionName": "1.0.14",
+  "minRequiredVersionCode": 15,
+  "forceUpdate": true,
+  "title": "Update Required",
+  "message": "A new version of Melodify (v1.0.14) is available. Please install the latest version to continue.",
+  "downloadUrl": "https://github.com/TechTitan27/melodify-releases/releases/download/v1.0.14/app-release.apk",
+  "fileName": "melodify-v1.0.14.apk",
+  "fileSizeBytes": 23734585,
+  "fileSizeLabel": "22.6 MB",
+  "buildType": "Release",
+  "minAndroid": "Android 7.0+",
+  "sha256": "3ed123ac074d280226874a53eb5e092229c42ef4b6663de8fdeb39a5181188a3",
+  "releaseNotes": [
+    "feat(app): handle app resume lifecycle event in MainActivity",
+    "ci(android): include release tag in static site deployment",
+    "feat(release): redesign download portal and enhance android workflow",
+    "feat: add in-app update overlay and version enforcement",
+    "feat(audio): improve track validation and fallback matching"
+  ],
+  "updatedAt": "2026-12-26"
+}
