@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Download the latest Melodify Android APK with full-song offline downloads, live synced lyrics, and background playback." />
+    <meta name="theme-color" content="#0b0b0d" />
+    <title>Melodify — Download for Android</title>
+    <link rel="icon" type="image/png" href="./melodify-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b0b0d;
+        --surface: #121215;
+        --surface-raised: #18181c;
+        --border: #29292f;
+        --text: #f4f4f5;
+        --muted: #92929c;
+        --subtle: #686871;
+        --accent: #e84b61;
+        --accent-hover: #f15b70;
+        --radius: 16px;
+        font-family: "DM Sans", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      button { font: inherit; }
+      img { display: block; max-width: 100%; }
+      .ambient-bg { display: none; }
+      .page { min-height: 100vh; }
+      .shell { width: min(1080px, calc(100% - 40px)); margin: auto; }
+
+      /* Navigation */
+      .nav-wrap {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(11,11,13,.88);
+        border-bottom: 1px solid rgba(255,255,255,.07);
+        backdrop-filter: blur(16px);
+      }
+      .nav {
+        width: min(1080px, calc(100% - 40px));
+        min-height: 70px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .nav-brand, .app-ident, .footer-brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+      }
+      .nav-brand { font-size: 17px; font-weight: 800; letter-spacing: -.5px; }
+      .nav-logo { width: 31px; height: 31px; border-radius: 9px; }
+      .nav-links { display: flex; align-items: center; gap: 30px; }
+      .nav-links a, .footer-links a {
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+        transition: color .2s;
+      }
+      .nav-links a:hover, .footer-links a:hover { color: var(--text); }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 700;
+        transition: background .2s, border-color .2s, transform .2s;
+      }
+      .btn:hover { transform: translateY(-1px); }
+      .btn-primary { background: var(--accent); color: white; }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-glass {
+        color: var(--text);
+        background: #1b1b20;
+        border-color: var(--border);
+      }
+      .btn-glass:hover { background: #24242a; }
+      .btn-sm { padding: 10px 16px; font-size: 12px; }
+      .btn-lg { min-height: 48px; padding: 0 17px; font-size: 13px; }
+
+      /* Hero */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.08fr .92fr;
+        align-items: center;
+        gap: 70px;
+        padding-top: 94px;
+        padding-bottom: 95px;
+      }
+      .hero-copy { min-width: 0; }
+      .status-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 7px 11px;
+        border: 1px solid #303036;
+        border-radius: 30px;
+        color: #c4c4cb;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .pulse-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #63c98b;
+        box-shadow: 0 0 0 3px rgba(99,201,139,.1);
+      }
+      h1 {
+        margin: 25px 0 17px;
+        font-size: clamp(48px, 6.5vw, 76px);
+        line-height: .99;
+        letter-spacing: -5px;
+        font-weight: 800;
+      }
+      .gradient-text { color: var(--accent); }
+      .hero-subtitle {
+        max-width: 490px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.85;
+      }
+
+      /* Download card */
+      .download-card {
+        margin-top: 29px;
+        padding: 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+      .download-card-top, .app-title-row, .download-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .app-icon { width: 46px; height: 46px; border-radius: 12px; }
+      .app-title-row { justify-content: flex-start; gap: 9px; }
+      .app-title-row strong { font-size: 15px; }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 8px;
+        border-radius: 5px;
+        font-size: 10px;
+        font-weight: 700;
+      }
+      .chip-cyan { color: #a6d9d6; background: #1a3030; }
+      .chip-crimson { color: #f08a99; background: #351d24; }
+      .app-meta { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+      .size-badge {
+        padding: 6px 9px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        color: #c4c4cb;
+        font-size: 11px;
+      }
+      .download-actions { display: flex; gap: 10px; margin-top: 20px; }
+      .download-actions .btn-primary { flex: 1; }
+      .download-foot {
+        flex-wrap: wrap;
+        margin-top: 16px;
+        color: var(--subtle);
+        font-size: 10px;
+      }
+      code {
+        color: #d4a0a8;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: .95em;
+        overflow-wrap: anywhere;
+      }
+      .dl-feedback {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-top: 15px;
+        padding-top: 13px;
+        border-top: 1px solid var(--border);
+        color: #9bd7af;
+        font-size: 11px;
+      }
+      .trust-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 17px;
+        margin-top: 19px;
+      }
+      .trust-row span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--subtle);
+        font-size: 10px;
+      }
+      .trust-row svg { color: #85858f; }
+
+      /* Phone preview */
+      .hero-visual { display: flex; justify-content: center; position: relative; }
+      .phone-glow { display: none; }
+      .phone-frame {
+        position: relative;
+        width: 260px;
+        padding: 9px;
+        background: #202025;
+        border: 1px solid #45454d;
+        border-radius: 36px;
+        box-shadow: 0 30px 80px rgba(0,0,0,.48);
+        transform: rotate(2deg);
+      }
+      .phone-notch {
+        position: absolute;
+        z-index: 2;
+        top: 13px;
+        left: 50%;
+        width: 76px;
+        height: 17px;
+        border-radius: 20px;
+        background: #09090b;
+        transform: translateX(-50%);
+      }
+      .phone-screen {
+        min-height: 440px;
+        padding: 45px 15px 18px;
+        overflow: hidden;
+        border-radius: 28px;
+        background: linear-gradient(160deg, #21191f, #111115 60%);
+      }
+      .mock-top, .mock-times, .mock-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .mock-pill {
+        padding: 6px 8px;
+        border-radius: 20px;
+        background: #30232b;
+        color: #e6a0ad;
+        font-size: 8px;
+      }
+      .eq-bars { display: flex; align-items: center; gap: 3px; height: 17px; }
+      .eq-bars i { width: 3px; height: 8px; background: var(--accent); border-radius: 5px; }
+      .eq-bars i:nth-child(2) { height: 15px; }
+      .eq-bars i:nth-child(3) { height: 11px; }
+      .eq-bars i:nth-child(4) { height: 6px; }
+      .mock-art {
+        width: 170px;
+        height: 170px;
+        margin: 25px auto 20px;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 17px;
+        background: #292027;
+        box-shadow: 0 12px 35px rgba(0,0,0,.3);
+      }
+      .mock-art img { width: 100%; height: 100%; object-fit: cover; }
+      .mock-track { text-align: center; }
+      .mock-track strong { display: block; font-size: 13px; }
+      .mock-track span { display: block; margin-top: 5px; color: var(--muted); font-size: 9px; }
+      .mock-lyrics { margin: 25px 0 20px; text-align: center; }
+      .mock-lyrics p { margin: 8px 0; font-size: 10px; }
+      .mock-lyrics .dim { color: #69616a; }
+      .mock-lyrics .active { color: white; font-weight: 700; }
+      .sung { color: #f17b8d; }
+      .mock-progress { position: relative; height: 3px; background: #454047; border-radius: 5px; }
+      .mock-fill { position: absolute; width: 49%; height: 100%; background: var(--accent); border-radius: 5px; }
+      .mock-buffer { position: absolute; width: 70%; height: 100%; background: #69616a; border-radius: 5px; }
+      .mock-times { margin-top: 8px; color: #89828b; font-size: 8px; }
+      .mock-controls { margin-top: 23px; color: #d8d1d8; font-size: 16px; }
+      .mock-play {
+        display: grid;
+        place-items: center;
+        width: 39px;
+        height: 39px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: white;
+        font-size: 13px;
+      }
+
+      /* Sections */
+      .section { padding: 58px 0; border-top: 1px solid #202024; }
+      .section-head { margin-bottom: 27px; }
+      .eyebrow {
+        color: #d46a7b;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+      }
+      h2 {
+        margin: 10px 0 0;
+        font-size: clamp(24px, 3vw, 32px);
+        line-height: 1.2;
+        letter-spacing: -1.2px;
+      }
+      h3 { margin: 17px 0 8px; font-size: 15px; letter-spacing: -.3px; }
+      .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+      .feature-card, .step-card, .panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+      .feature-card { padding: 20px 17px; }
+      .feat-icon {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 9px;
+      }
+      .icon-crimson { color: #f08091; background: #351e25; }
+      .icon-cyan { color: #7ec7c2; background: #1b3030; }
+      .icon-amber { color: #d8b27c; background: #30291f; }
+      .icon-violet { color: #b4a4d9; background: #282335; }
+      .feature-card p, .step-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      /* Release information */
+      .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+      .panel { min-width: 0; padding: 23px; }
+      .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+      .panel h2 { font-size: 21px; }
+      .muted { margin: 17px 0 12px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .notes-list { margin: 0; padding-left: 18px; color: #c4c4cb; font-size: 12px; line-height: 2; }
+      .notes-list li::marker { color: var(--accent); }
+      .details-list { margin: 22px 0 0; }
+      .details-list > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 11px 0;
+        border-bottom: 1px solid #25252a;
+        font-size: 11px;
+      }
+      .details-list dt { color: var(--muted); }
+      .details-list dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+      .checksum-box {
+        position: relative;
+        display: grid;
+        gap: 9px;
+        margin-top: 16px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: #0e0e11;
+      }
+      .checksum-label { color: var(--muted); font-size: 10px; }
+      .checksum-box code { font-size: 10px; line-height: 1.6; }
+      .mini-copy {
+        justify-self: start;
+        padding: 5px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #1b1b20;
+        color: var(--text);
+        font-size: 10px;
+        cursor: pointer;
+      }
+
+      /* Installation */
+      .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+      .step-card { padding: 21px; }
+      .step-num { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: 1px; }
+
+      /* Footer */
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 25px;
+        padding-top: 27px;
+        padding-bottom: 30px;
+        border-top: 1px solid #202024;
+      }
+      .footer-brand img { width: 34px; height: 34px; border-radius: 9px; }
+      .footer-brand strong, .footer-brand span { display: block; }
+      .footer-brand strong { font-size: 13px; }
+      .footer-brand span { margin-top: 3px; color: var(--subtle); font-size: 10px; }
+      .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+
+      .toast {
+        position: fixed;
+        z-index: 50;
+        left: 50%;
+        bottom: 25px;
+        max-width: calc(100% - 32px);
+        padding: 12px 17px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: #202025;
+        color: var(--text);
+        font-size: 12px;
+        box-shadow: 0 10px 35px rgba(0,0,0,.35);
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, 10px);
+        transition: .2s ease;
+      }
+      .toast:not(:empty) { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (max-width: 800px) {
+        .hero { gap: 35px; padding-top: 70px; }
+        .features-grid { grid-template-columns: repeat(2, 1fr); }
+        .phone-frame { width: 230px; }
+        .phone-screen { min-height: 415px; }
+        .mock-art { width: 150px; height: 150px; }
+      }
+      @media (max-width: 620px) {
+        .shell, .nav { width: min(100% - 32px, 480px); }
+        .nav { min-height: 62px; }
+        .nav-links { display: none; }
+        .hero { grid-template-columns: 1fr; gap: 45px; padding-top: 58px; padding-bottom: 58px; }
+        h1 { font-size: 57px; letter-spacing: -3.8px; }
+        .hero-subtitle { font-size: 14px; }
+        .hero-visual { order: 2; }
+        .phone-frame { width: 245px; }
+        .phone-screen { min-height: 425px; }
+        .mock-art { width: 155px; height: 155px; }
+        .download-card { padding: 16px; }
+        .download-actions { flex-direction: column; }
+        .download-actions .btn { width: 100%; }
+        .trust-row { gap: 12px; }
+        .section { padding: 43px 0; }
+        .features-grid { gap: 10px; }
+        .feature-card { padding: 16px 13px; }
+        .feature-card p, .step-card p { font-size: 11px; }
+        .split-grid, .steps-grid { grid-template-columns: 1fr; }
+        .panel { padding: 19px; }
+        .footer { align-items: flex-start; flex-direction: column; }
+        .footer-links { gap: 17px; }
+      }
+      @media (max-width: 360px) {
+        h1 { font-size: 48px; }
+        .features-grid { grid-template-columns: 1fr; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          scroll-behavior: auto !important;
+          transition-duration: .01ms !important;
+          animation-duration: .01ms !important;
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-6QBBJJIz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cbpw5gzn.css">
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="orb orb-crimson"></div>
+      <div class="orb orb-violet"></div>
+      <div class="orb orb-amber"></div>
+      <div class="grid-sheen"></div>
+    </div>
+
+    <div class="page">
+      <header class="nav-wrap">
+        <nav class="nav glass">
+          <a href="#top" class="nav-brand">
+            <img src="./melodify-logo.png" alt="Melodify" class="nav-logo" />
+            <span>Melodify</span>
+          </a>
+          <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#whats-new">What's New</a>
+            <a href="#install">How to Install</a>
+          </div>
+          <a id="nav-download-btn" class="btn btn-primary btn-sm" href="#download">Get APK</a>
+        </nav>
+      </header>
+
+      <main id="top" class="shell">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="status-pill" id="hero-status-pill">
+              <span class="pulse-dot"></span>
+              <span id="hero-status-text">Latest Android Release</span>
+            </div>
+
+            <h1>Feel every<br /><span class="gradient-text">frequency.</span></h1>
+
+            <p class="hero-subtitle">
+              Stream full songs in the background, sing along to live color-changing
+              lyrics, and download tracks with synced lyrics for offline listening — all
+              inside a sleek Liquid Glass Android player.
+            </p>
+
+            <div id="download" class="download-card glass">
+              <div class="download-card-top">
+                <div class="app-ident">
+                  <img src="./melodify-logo.png" alt="Melodify App Icon" class="app-icon" />
+                  <div>
+                    <div class="app-title-row">
+                      <strong>Melodify</strong>
+                      <span class="chip chip-cyan" id="dl-build-chip">Release</span>
+                    </div>
+                    <p class="app-meta" id="dl-meta-line">v1.0 • Build 1 • Android 7.0+</p>
+                  </div>
+                </div>
+                <span class="size-badge" id="dl-size-badge">APK</span>
+              </div>
+
+              <div class="download-actions">
+                <a id="primary-download-btn" class="btn btn-primary btn-lg" href="./downloads/melodify-latest.apk" download="melodify-latest.apk">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" />
+                  </svg>
+                  <span id="download-btn-label">Download Melodify APK</span>
+                </a>
+                <button id="share-link-btn" class="btn btn-glass btn-lg" type="button">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                  </svg>
+                  Copy Link
+                </button>
+              </div>
+
+              <div class="download-foot">
+                <span id="dl-package-line">Package: <code>doy.melodify.com</code></span>
+                <span id="dl-updated-line">Updated automatically</span>
+              </div>
+
+              <div id="download-feedback" class="dl-feedback" hidden>
+                <span class="pulse-dot"></span>
+                <span>Download started! Open the APK from your notification shade to install.</span>
+              </div>
+            </div>
+
+            <div class="trust-row">
+              <span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Verified APK build
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Always up to date
+              </span>
+              <span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                In-app update alerts
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="phone-glow"></div>
+            <div class="phone-frame">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="mock-top">
+                  <span class="mock-pill">Full Song • Cached</span>
+                  <div class="eq-bars"><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="mock-art"><img src="./melodify-logo.png" alt="" /></div>
+                <div class="mock-track">
+                  <strong>Midnight Frequencies</strong>
+                  <span>Melodify Studio • Offline Ready</span>
+                </div>
+                <div class="mock-lyrics">
+                  <p class="dim">Lost inside the neon glow</p>
+                  <p class="active"><span class="sung">Feel the bassline</span> take control</p>
+                  <p class="dim">Every heartbeat locked in time</p>
+                </div>
+                <div class="mock-progress"><div class="mock-buffer"></div><div class="mock-fill"></div></div>
+                <div class="mock-times"><span>1:42</span><span>3:28</span></div>
+                <div class="mock-controls">
+                  <span>⇄</span><span>‹‹</span><span class="mock-play">❚❚</span><span>››</span><span>↻</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" class="section">
+          <div class="section-head">
+            <span class="eyebrow">WHY MELODIFY</span>
+            <h2>Built for uninterrupted listening</h2>
+          </div>
+          <div class="features-grid">
+            <article class="glass feature-card">
+              <div class="feat-icon icon-crimson">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <h3>Background Playback</h3>
+              <p>Keep music playing when you lock your phone or switch apps, with full notification &amp; lockscreen skip controls.</p>
+            </article>
+            <article class="glass feature-card">
+              <div class="feat-icon icon-cyan">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+              </div>
+              <h3>Full-Song Offline Downloads</h3>
+              <p>Save complete songs right into your Library and listen anywhere without mobile data or Wi-Fi.</p>
+            </article>
+            <article class="glass feature-card">
+              <div class="feat-icon icon-amber">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h12"/><path d="M4 18h8"/></svg>
+              </div>
+              <h3>Synced Lyrics Offline</h3>
+              <p>Lyrics highlight line by line as the artist sings — and download together with the song so sync works offline.</p>
+            </article>
+            <article class="glass feature-card">
+              <div class="feat-icon icon-violet">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              </div>
+              <h3>Smart Caching &amp; Local Charts</h3>
+              <p>Read-ahead caching keeps playback smooth when your signal dips, while Explore adapts to your country automatically.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="whats-new" class="section split-grid">
+          <article class="glass panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">RELEASE NOTES</span>
+                <h2 id="release-heading">What’s New in v1.0</h2>
+              </div>
+              <span class="chip chip-crimson" id="policy-chip">Latest</span>
+            </div>
+            <p class="muted" id="release-message">Loading the latest release details…</p>
+            <ul id="release-notes-list" class="notes-list">
+              <li>Fetching latest changelog…</li>
+            </ul>
+          </article>
+
+          <article class="glass panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">BUILD DETAILS</span>
+                <h2>Verify This Release</h2>
+              </div>
+            </div>
+            <dl class="details-list">
+              <div><dt>Version</dt><dd id="spec-version">v1.0 (Build 1)</dd></div>
+              <div><dt>Package ID</dt><dd><code id="spec-package">doy.melodify.com</code></dd></div>
+              <div><dt>Compatibility</dt><dd id="spec-android">Android 7.0+</dd></div>
+              <div><dt>File Size</dt><dd id="spec-size">—</dd></div>
+              <div><dt>Released</dt><dd id="spec-date">—</dd></div>
+            </dl>
+            <div id="checksum-box" class="checksum-box" hidden>
+              <span class="checksum-label">SHA-256</span>
+              <code id="spec-sha256"></code>
+              <button id="copy-sha-btn" class="mini-copy" type="button">Copy</button>
+            </div>
+          </article>
+        </section>
+
+        <section id="install" class="section">
+          <div class="section-head">
+            <span class="eyebrow">QUICK SETUP</span>
+            <h2>Install on Android in 3 steps</h2>
+          </div>
+          <div class="steps-grid">
+            <article class="glass step-card">
+              <span class="step-num">01</span>
+              <h3>Download the APK</h3>
+              <p>Tap <strong>Download Melodify APK</strong> above to save the latest build directly to your phone.</p>
+            </article>
+            <article class="glass step-card">
+              <span class="step-num">02</span>
+              <h3>Allow installation</h3>
+              <p>Open the downloaded file and allow your browser to install apps if Android asks once.</p>
+            </article>
+            <article class="glass step-card">
+              <span class="step-num">03</span>
+              <h3>Open &amp; press play</h3>
+              <p>Sign-free listening starts right away — and Melodify notifies you inside the app whenever a newer version drops.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer shell">
+        <div class="footer-brand">
+          <img src="./melodify-logo.png" alt="Melodify" />
+          <div><strong>Melodify</strong><span>doy.melodify.com</span></div>
+        </div>
+        <div class="footer-links">
+          <a href="#download">Download</a>
+          <a href="#whats-new">Release Notes</a>
+          <a href="./version.json" target="_blank" rel="noopener noreferrer">version.json</a>
+        </div>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
