@@ -1,0 +1,25 @@
+{
+  "appName": "Melodify",
+  "packageId": "doy.melodify.com",
+  "latestVersionCode": 22,
+  "latestVersionName": "1.0.21",
+  "minRequiredVersionCode": 22,
+  "forceUpdate": true,
+  "title": "Update Required",
+  "message": "A new version of Melodify (v1.0.21) is available. Please install the latest version to continue.",
+  "downloadUrl": "https://github.com/TechTitan27/melodify-releases/releases/download/v1.0.21/app-release.apk",
+  "fileName": "melodify-v1.0.21.apk",
+  "fileSizeBytes": 23782936,
+  "fileSizeLabel": "22.7 MB",
+  "buildType": "Release",
+  "minAndroid": "Android 7.0+",
+  "sha256": "893a9d44ad6d7864f1a9f1824f2f7f06623f046179b9a20f7d5bba3cab5d4fc7",
+  "releaseNotes": [
+    "refactor(version): update styling and theme colors for download page",
+    "Update index.html",
+    "Update index.html",
+    "Update index.html",
+    "ci(android): add v1+v2+v3 signing verification to workflow"
+  ],
+  "updatedAt": "2026-12-27"
+}
