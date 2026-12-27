@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Download the latest Melodify Android APK with background playback, full-song offline downloads, and synced lyrics."
+    />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>Melodify — Android Download</title>
+    <link rel="icon" type="image/png" href="./melodify-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-Wgnbo4um.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-sqZ6dUTx.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <img src="./melodify-logo.png" alt="Melodify" class="brand-logo" />
+          <span class="brand-name">Melodify</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#whats-new">What's New</a>
+          <a href="#install">Install</a>
+        </nav>
+
+        <a id="nav-download-btn" class="btn btn-outline btn-sm" href="#download">
+          Get APK
+        </a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Shared Song Player (shown when opened with ?play=<videoId>) -->
+      <section id="shared-player" class="shared-player" hidden aria-label="Shared song">
+        <div class="container">
+          <div class="shared-card">
+            <div class="shared-header">
+              <div class="shared-track">
+                <img id="shared-art" class="shared-art" src="./melodify-logo.png" alt="" />
+                <div class="shared-meta">
+                  <p class="shared-eyebrow">Shared on Melodify</p>
+                  <h2 id="shared-title" class="shared-title">Now playing</h2>
+                  <p id="shared-artist" class="shared-artist"></p>
+                </div>
+              </div>
+
+              <div class="shared-actions">
+                <a id="shared-open-app" class="btn btn-primary btn-sm" href="melodify://play">
+                  Open in Melodify
+                </a>
+                <a class="btn btn-secondary btn-sm" href="#download">
+                  Get the app
+                </a>
+                <button
+                  id="shared-close-btn"
+                  class="shared-close"
+                  type="button"
+                  aria-label="Close song player"
+                >
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="shared-embed-wrap">
+              <iframe
+                id="shared-embed-frame"
+                title="Shared song player"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
+
+            <p class="shared-hint">
+              Already have Melodify installed? Tap <strong>Open in Melodify</strong> to play with background listening and synced lyrics.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy" id="download">
+            <p class="release-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="hero-status-text">Latest Android Release</span>
+            </p>
+
+            <h1>Music, without interruption.</h1>
+
+            <p class="hero-desc">
+              A quiet Android music player built for background listening, full-song
+              offline downloads, and lyrics that stay in sync without an internet connection.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                id="primary-download-btn"
+                class="btn btn-primary"
+                href="./downloads/melodify-latest.apk"
+                download="melodify-latest.apk"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 20h14" />
+                </svg>
+                <span id="download-btn-label">Download Melodify APK</span>
+              </a>
+
+              <button id="share-link-btn" class="btn btn-secondary" type="button">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.9"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="9" width="11" height="11" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                Copy link
+              </button>
+            </div>
+
+            <div id="download-feedback" class="dl-feedback" hidden>
+              Download started. Open the APK from your notifications or Files app to install.
+            </div>
+
+            <div class="hero-meta">
+              <div class="meta-row">
+                <span id="dl-meta-line">v1.0 • Build 1 • Android 7.0+</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span id="dl-build-chip">Release</span>
+                <span class="meta-sep" aria-hidden="true">·</span>
+                <span id="dl-size-badge">APK</span>
+              </div>
+              <div class="meta-row meta-subtle">
+                <span id="dl-updated-line">Updated automatically</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real App Screenshot -->
+          <div class="hero-device">
+            <div class="device-frame">
+              <img
+                src="./app-screenshot.jpg"
+                alt="Melodify Android app home screen showing featured songs, mood filters, quick picks, and top charts"
+                class="device-screenshot"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="section border-top">
+        <div class="container">
+          <div class="section-header">
+            <h2>Features</h2>
+            <p class="section-sub">Focused essentials for everyday listening on Android.</p>
+          </div>
+
+          <div class="features-grid">
+            <div class="feature-item">
+              <h3>Background playback</h3>
+              <p>
+                Keep full songs playing when you switch apps or lock your screen, with
+                standard notification and lockscreen controls.
+              </p>
+            </div>
+
+            <div class="feature-item">
+              <h3>Offline downloads</h3>
+              <p>
+                Save complete tracks directly to your library for reliable listening without
+                mobile data or Wi-Fi.
+              </p>
+            </div>
+
+            <div class="feature-item">
+              <h3>Synced lyrics offline</h3>
+              <p>
+                Time-synced lyrics highlight line by line during playback and download
+                alongside each track for offline use.
+              </p>
+            </div>
+
+            <div class="feature-item">
+              <h3>Smart caching &amp; local charts</h3>
+              <p>
+                Read-ahead audio caching reduces buffering on weak connections, while
+                Explore adjusts charts to your region.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- What's New -->
+      <section id="whats-new" class="section border-top">
+        <div class="container release-layout">
+          <div class="release-intro">
+            <p class="section-label">Release notes</p>
+            <div class="release-title-row">
+              <h2 id="release-heading">What’s New in v1.0</h2>
+              <span id="policy-chip" class="policy-tag">Latest</span>
+            </div>
+            <p id="release-message" class="release-message">
+              Loading the latest release details…
+            </p>
+          </div>
+
+          <ul id="release-notes-list" class="changelog-list">
+            <li>Fetching latest changelog…</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Installation -->
+      <section id="install" class="section border-top">
+        <div class="container">
+          <div class="section-header">
+            <p class="section-label">Installation</p>
+            <h2>How to install</h2>
+          </div>
+
+          <ol class="install-steps">
+            <li class="install-step">
+              <span class="step-index">01</span>
+              <div>
+                <h3>Download the APK</h3>
+                <p>Select the download button at the top of this page to save the latest release to your device.</p>
+              </div>
+            </li>
+            <li class="install-step">
+              <span class="step-index">02</span>
+              <div>
+                <h3>Allow installation</h3>
+                <p>Open the downloaded file and permit your browser or file manager to install apps if prompted.</p>
+              </div>
+            </li>
+            <li class="install-step">
+              <span class="step-index">03</span>
+              <div>
+                <h3>Open Melodify</h3>
+                <p>Launch the app and start listening. You will be notified inside Melodify whenever a new version is available.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer border-top">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="./melodify-logo.png" alt="Melodify" class="brand-logo brand-logo-sm" />
+          <strong>Melodify</strong>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#download">Download</a>
+          <a href="#features">Features</a>
+          <a href="#whats-new">What's New</a>
+          <a href="#install">Install</a>
+        </nav>
+      </div>
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

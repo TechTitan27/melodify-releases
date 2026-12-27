@@ -1,0 +1,23 @@
+{
+  "appName": "Melodify",
+  "packageId": "doy.melodify.com",
+  "latestVersionCode": 23,
+  "latestVersionName": "1.0.22",
+  "minRequiredVersionCode": 23,
+  "forceUpdate": true,
+  "title": "Update Required",
+  "message": "A new version of Melodify (v1.0.22) is ready with improvements and bug fixes.",
+  "downloadUrl": "https://github.com/TechTitan27/melodify-releases/releases/download/v1.0.22/app-release.apk",
+  "fileName": "melodify-v1.0.22.apk",
+  "fileSizeBytes": 23782936,
+  "fileSizeLabel": "22.7 MB",
+  "buildType": "Release",
+  "minAndroid": "Android 7.0+",
+  "sha256": "f1ac174ea35c99ecd0a5ce966104a4477b1808a7bfafa03e5ef410407c1ecf26",
+  "releaseNotes": [
+    "Improve background playback and stream resolution",
+    "Handle app resume lifecycle event in MainActivity",
+    "Include release tag in static site deployment"
+  ],
+  "updatedAt": "2026-12-27"
+}
