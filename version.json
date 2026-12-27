@@ -1,0 +1,25 @@
+{
+  "appName": "Melodify",
+  "packageId": "doy.melodify.com",
+  "latestVersionCode": 19,
+  "latestVersionName": "1.0.18",
+  "minRequiredVersionCode": 19,
+  "forceUpdate": true,
+  "title": "Update Required",
+  "message": "A new version of Melodify (v1.0.18) is available. Please install the latest version to continue.",
+  "downloadUrl": "https://github.com/TechTitan27/melodify-releases/releases/download/v1.0.18/app-release.apk",
+  "fileName": "melodify-v1.0.18.apk",
+  "fileSizeBytes": 23782936,
+  "fileSizeLabel": "22.7 MB",
+  "buildType": "Release",
+  "minAndroid": "Android 7.0+",
+  "sha256": "fe5af8386250858e793b1dd153b5f727a98ccaf8156d59573d89df00903be10f",
+  "releaseNotes": [
+    "Update index.html",
+    "ci(android): add v1+v2+v3 signing verification to workflow",
+    "feat(player): improve background playback and stream resolution",
+    "feat(player): add KnightBot stream caching and backup rules",
+    "feat(app): handle app resume lifecycle event in MainActivity"
+  ],
+  "updatedAt": "2026-12-27"
+}
