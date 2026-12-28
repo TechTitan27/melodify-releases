@@ -1,0 +1,23 @@
+{
+  "appName": "Melodify",
+  "packageId": "doy.melodify.com",
+  "latestVersionCode": 26,
+  "latestVersionName": "1.0.25",
+  "minRequiredVersionCode": 26,
+  "forceUpdate": true,
+  "title": "Update Required",
+  "message": "A new version of Melodify (v1.0.25) is ready with improvements and bug fixes.",
+  "downloadUrl": "https://github.com/TechTitan27/melodify-releases/releases/download/v1.0.25/app-release.apk",
+  "fileName": "melodify-v1.0.25.apk",
+  "fileSizeBytes": 23889713,
+  "fileSizeLabel": "22.8 MB",
+  "buildType": "Release",
+  "minAndroid": "Android 7.0+",
+  "sha256": "2fbbaca104c11269aea18f1b15629896976ba71bfa19db450a8dd568d37186f6",
+  "releaseNotes": [
+    "Add home screen widget and playlist editing support",
+    "Enhance web music player and add Android App Links support",
+    "Improve background playback and stream resolution"
+  ],
+  "updatedAt": "2026-12-28"
+}
